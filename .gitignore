@@ -6,3 +6,4 @@ KKND2 Krossfire.app/
 *.log
 __pycache__/
 *.pyc
+*.dmg
