@@ -1,0 +1,8 @@
+build/
+KKND2 Krossfire.app/
+.DS_Store
+*.o
+*.d
+*.log
+__pycache__/
+*.pyc
