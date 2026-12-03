@@ -29,6 +29,10 @@ install_name_tool -add_rpath "@loader_path" "$APP/Contents/Frameworks/libSDL2-2.
 install_name_tool -add_rpath "@executable_path/../Frameworks" "$APP/Contents/MacOS/kknd2_recomp" 2>/dev/null || true
 install_name_tool -change "$SDL2_DYLIB" "@rpath/libSDL2-2.0.0.dylib" "$APP/Contents/MacOS/kknd2_recomp"
 
+# Lower minimum macOS version on bundled Homebrew SDL dylibs to 13.0 for backward compatibility
+vtool -set-build-version macos 13.0 15.4 -replace -output "$APP/Contents/Frameworks/libSDL2-2.0.0.dylib" "$APP/Contents/Frameworks/libSDL2-2.0.0.dylib"
+vtool -set-build-version macos 13.0 15.4 -replace -output "$APP/Contents/Frameworks/libSDL3.0.dylib" "$APP/Contents/Frameworks/libSDL3.0.dylib"
+
 # Generate AppIcon.icns from retail icon
 ICONSET="$SCRIPT_DIR/.AppIcon.iconset"
 rm -rf "$ICONSET"

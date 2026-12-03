@@ -1,4 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
+set(CMAKE_OSX_DEPLOYMENT_TARGET "13.0" CACHE STRING "Minimum macOS deployment version")
 project(kknd2_recomp LANGUAGES C CXX OBJCXX)
 
 set(CMAKE_C_STANDARD 11)
